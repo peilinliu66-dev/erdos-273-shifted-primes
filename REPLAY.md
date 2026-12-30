@@ -47,7 +47,7 @@ Place the additional data in the following directories. Each path is relative to
 
 ### Restoring the data
 
-The numerical inputs are being uploaded separately. When the data release is available, download all its files into one folder outside a fresh checkout. The five ZIP files are ordinary independent archives. The numbered files form one archive, decoded by the included Python script. Keep the numbered parts together.
+Download all the assets of the [numerical release](https://github.com/peilinliu66-dev/erdos-273-shifted-primes/releases/tag/e273-data-1) into one folder outside a fresh checkout. The release has five ZIP files and twelve numbered parts. With the GitHub CLI, use `gh release download e273-data-1 --repo peilinliu66-dev/erdos-273-shifted-primes --dir "$DATA"` after setting `DATA` to the download folder. The five ZIP files are ordinary independent archives. The twelve files from `groves.eg.part0001` through `groves.eg.part0012` form one archive, decoded by the included Python script. Keep the numbered parts together.
 
 From the repository root, with the virtual environment active, set `DATA` to the directory containing the downloaded files. Allow about 25 GiB for the downloads and extracted inputs together. Rebuilding intermediate arithmetic tables requires additional space.
 

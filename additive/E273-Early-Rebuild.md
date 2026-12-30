@@ -123,3 +123,22 @@ The 42 raw banks and five flow files can be omitted from a replay distribution. 
 
 The maximum early state count is 18294718. At that count the principal arrays of the fixed calculation occupy about 1.09 GiB. The two adaptive programs each allocate about 1.98 GiB for their principal arrays. Extra-label generation has additional memory overhead for the merge graph and growing vectors. Peak resource use varies with the C++ allocator and input/output filesystem.
 
+### Reproduction measurements
+
+The following single-thread measurements use GCC 11.4.0 and Python 3.10.12 under Linux on a Ryzen 9 8945HX. The machine was shared with other jobs. Times include compilation for the stages with C++ sources, and comparison where indicated. They exclude copying interstage files between filesystems. The fixed raw bank was written to a mounted host volume, the adaptive raw bank to native Linux storage. These times measure that run and should not be used to compare the cost of the two transition laws.
+
+| Stage | Seconds | Peak RSS (MiB) | Result |
+|---|---:|---:|---|
+| `core` | 1418.36 | 2027.2 | All five early arithmetic tables agreed cell by cell |
+| `check prices` | 4.93 | about 12 | 18 price files agreed by integer record |
+| `matrices` | 35.95 | 30.2 | 9 integer tables agreed from the supplied five flow outputs |
+| `fixed-bank` | 299.67 | 569.9 | 21 raw tables generated from the fixed law |
+| `fixed-pack` | 55.33 | 212.5 | 42 compact tables agreed by integer record |
+| `shift-bank` | 91.81 | 570.0 | 21 raw tables generated from the adaptive law |
+| `shift-pack` | 88.79 | 291.6 | 63 compact tables agreed by integer record |
+| `fixed-extra` | 547.49 | 1827.4 | 21 auxiliary tables agreed by integer record |
+| `shift-extra` | 685.68 | 1827.5 | 21 auxiliary tables agreed by integer record |
+| `linear` | 219.99 | 190.2 | All 21 tables agreed in all three integer columns |
+
+All three `parity` producers were also run with the specified parameters. The three `.tbl` files agreed with the reference tables by integer record. The two corresponding `.fee` files are included in the 18 outputs of the `prices` stage.
+

@@ -118,7 +118,7 @@ import sys
 
 ref=Path(sys.argv[1])
 def records(x):
-    with x.open('rb') as f:
+    with x.open('rb',buffering=1048576) as f:
         def read(fmt):
             s=Struct('<'+fmt)
             return s.unpack(f.read(s.size))

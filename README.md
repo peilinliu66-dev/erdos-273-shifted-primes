@@ -1,6 +1,6 @@
 # Erdős problem 273 · Covering systems with shifted prime moduli
 
-**Proposed computer-assisted proof · peilinliu66-dev · 30 December 2026**
+**Proposed computer-assisted proof · [Peilin Liu](https://github.com/peilinliu66-dev) · 30 December 2026**
 
 The proposed answer to [Erdős problem 273](https://www.erdosproblems.com/273) is **no**. For any finite set of distinct primes $p_i\ge 5$ and any integers $a_i$,
 
@@ -14,7 +14,7 @@ This is the finite, distinct-modulus question in [Erdős and Graham, p. 24](http
 
 The [English manuscript](E273-proof-en.md), [Chinese manuscript](E273-主证明.md) and technical appendices give the reduction, local inequalities, arithmetic bounds and treatment of the infinite tail. An [independent enumeration](check_reduction273.py) gives 303 minimal configurations modulo 144. The argument refines their projections and uses a rank comparison, common residue constraints modulo 6, and rationally weighted local estimates.
 
-At 14:00 UTC on 30 December 2026 the local [tree traversal](graphs/coverindex273.py) closed all 303 roots with 1,187,339 terminal prefixes. This is a check of domain coverage. The local inequalities were checked during the computation. The numerical replay and regeneration of the underlying tables are in progress. See the [Linux verification code and instructions](REPLAY.md). The large numerical inputs required for reproduction are being prepared for a separate release. The proposed proof has not been independently verified.
+At 14:00 UTC on 30 December 2026 the local [tree traversal](graphs/coverindex273.py) closed all 303 roots with 1,187,339 terminal prefixes. This is a check of domain coverage. The local inequalities were checked during the computation. A subsequent rerun of the certificates and the upstream table generators was stopped before completion. No independent verification is claimed. The [verification instructions](REPLAY.md) explain how to use the [numerical inputs](https://github.com/peilinliu66-dev/erdos-273-shifted-primes/releases/tag/e273-data-1). See the release notes for data availability.
 
 ### Technical appendices
 

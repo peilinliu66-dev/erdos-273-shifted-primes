@@ -4,13 +4,14 @@ Python 3.10+, NumPy, GCC, GNU time, util-linux, little-endian x86-64.
 GPU stage only: CUDA driver, CuPy, NVRTC. On Windows this runs Python
 on Windows and launches the native C++ jobs in WSL. Use --work NEW_DIR
 or --resume with a work directory made by this script. To restart after
-a break, only finished commands are skipped, using the same input tree.
+a break use the same input tree. Finished commands are skipped and the
+three near_bound jobs resume at a fully written prime boundary, if present.
 The supplied hx29cuts.txt contains suggestions checked by integer arithmetic.
 """
 import argparse
 from array import array
 from itertools import zip_longest
-import json, os, shutil, subprocess, sys, time
+import json, os, shutil, struct, subprocess, sys, time
 from pathlib import Path
 
 ORIG = Path(__file__).resolve().parent
@@ -238,7 +239,23 @@ class Build:
     def moments(self):
         self.cpp('near_bound','near_bound.cpp','-fopenmp')
         for key,p,lim,top in (('high32',127,10**7,10**9),('high32far',47,10**6,10**8)):
-            self.exe(key+'_run','near_bound',key,key+'_run',lim,top,p,self.opt.threads)
+            self.moment(key,key+'_run',lim,top,p,self.opt.threads)
+
+    def moment(self,key,label,lim,top,p,threads):
+        # near_bound flushes one fixed-size file per completed prime, then
+        # checks its grids, divisor counts and base rebate upon continuation.
+        f=self.local/(label+'.bin')
+        resume=[]
+        if self.opt.resume and not (self.steps/label).exists() and f.is_file():
+            size=f.stat().st_size
+            if size>=28:
+                with f.open('rb') as raw:
+                    q,n,nq,w,nb=struct.unpack('<5i',raw.read(20))
+                if (13<=q<=p and all(q%i for i in range(2,q)) and 0<nq<=n and
+                    (w,nb)==(105,8) and size==28+n*(8+nb*10*8)):
+                    resume.append(f.name)
+                    log('Resuming',label,'after prime',q)
+        self.exe(label,'near_bound',key,label,lim,top,p,threads,105,*resume)
 
     def cpu(self):
         self.cpp('high_coupon','high_coupon.cpp')
@@ -296,7 +313,7 @@ class Build:
         self.py('wideX','lowx_extend','price','high','wideXhigh.txt')
         self.py('hx37w','lowx_extend','apply','hx37r61cells.txt','hx37r61wcells.txt','wideXhigh.txt')
         self.py('hx37orig','expanded_tables','save','hx37','hx29')
-        self.exe('exh73','near_bound','high32','exh73',10**8,10**9,73,1,105)
+        self.moment('high32','exh73',10**8,10**9,73,1)
         self.py('hx37exh73','expanded_tables','apply','hx37r61wcells.txt',
                 'hx37r61xexh73cells.txt','hx37orig.txt','exh73')
         self.cpp('artificial','artificial.cpp')
