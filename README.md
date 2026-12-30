@@ -14,13 +14,13 @@ This is the finite, distinct-modulus question in [Erdős and Graham, p. 24](http
 
 The [English manuscript](E273-proof-en.md), [Chinese manuscript](E273-主证明.md) and technical appendices give the reduction, local inequalities, arithmetic bounds and treatment of the infinite tail. An [independent enumeration](check_reduction273.py) gives 303 minimal configurations modulo 144. The argument refines their projections and uses a rank comparison, common residue constraints modulo 6, and rationally weighted local estimates.
 
-At 14:00 UTC on 30 December 2026 the local [tree traversal](graphs/coverindex273.py) closed all 303 roots with 1,187,339 terminal prefixes. This is a check of domain coverage. The local inequalities were checked during the computation. A unified numerical replay is in progress. The initial deposit contains the manuscript, appendices and selected source files. The large arithmetic tables and certificate data are separate and are required for full reproduction. The result is open to scrutiny.
+At 14:00 UTC on 30 December 2026 the local [tree traversal](graphs/coverindex273.py) closed all 303 roots with 1,187,339 terminal prefixes. This is a check of domain coverage. The local inequalities were checked during the computation. The numerical replay and regeneration of the underlying tables are in progress. See the [Linux verification code and instructions](REPLAY.md). The large numerical inputs required for reproduction are being prepared for a separate release. The proposed proof has not been independently verified.
 
 ### Technical appendices
 
 - [Root enumeration and projection](E273-归约技术附录.md) and [certificate domains](graphs/E273-证书域技术附录.md)
 - [Matching and overlap](lowgain/E273-低段匹配技术附录.md) and [low-prime batch estimates](graphs/E273-整组低段的证明.md)
-- [Early primes](additive/E273-早段算术技术附录.md), [middle-range remainder](classical/E273-中段余项技术附录.md) and [late-stage deductions](highgain/E273-晚段扣减技术附录.md)
+- [Early primes](additive/E273-早段算术技术附录.md), [first four middle-range blocks](classical/E273-中段前四段技术附录.md), [middle-range remainder](classical/E273-中段余项技术附录.md) and [late-stage deductions](highgain/E273-晚段扣减技术附录.md)
 - [Primes from 5003 onwards and the infinite tail](classical/E273-五千零三以上的证明.md)
 
 ## Prior work and assistance

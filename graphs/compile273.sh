@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Run via WSL from graphs/. This builds verifiers only, never the arithmetic tables.
+# Run from graphs/ on Linux. This builds verifiers only, never the arithmetic tables.
 set -euo pipefail
 test -f ./frontproof.cpp
 test -f ../staticbank273.cpp
-D=/mnt/d/JSP273_tmp_20261229/graphs
-test -d "$D"
+D="${E273_TMP:-../store}"
+mkdir -p -- "$D"
+D="$(cd -- "$D" && pwd -P)"
 frontcheck=(g++ -O3 -std=c++17 -march=native -mprefer-vector-width=512 -ffp-contract=off)
 bankcheck=(g++ -O3 -std=c++17 -march=native -mprefer-vector-width=512)
 build273() {
@@ -26,3 +27,5 @@ build273 "$D/plus273" "${bankcheck[@]}" -DEXTRA_BAND band273.cpp
 build273 "$D/fused273" "${bankcheck[@]}" fused273.cpp
 build273 "$D/qshift273" "${bankcheck[@]}" -DSHIFTQ_TABLE fused273.cpp
 
+
+build273 highgain/ranktag.so gcc -O3 -std=c11 -fPIC -shared highgain/ranktag.c

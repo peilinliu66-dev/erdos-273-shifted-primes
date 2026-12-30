@@ -3,12 +3,9 @@ from pathlib import Path
 from collections import Counter
 import json,re,sys
 from functools import cache
-store=Path('D:/JSP273_tmp_20261229/graphs')
-@cache
-def counter(name,d):
-    with (store/(name+'.'+str(d)+'.open')).open() as f:
-        return Counter(int(x.split(' ',1)[0])for x in f if x.strip())
-roots=[('pH7',7,0,24),('pD',7,24,48),('mC8',8,48,96),('mB',8,96,144),('pA9',9,144,303)]
+import os
+store=Path(os.environ.get('E273_TMP',Path(__file__).resolve().parents[1]/'store')).resolve()
+os.environ['E273_TMP']=str(store)
 a=[
  ('pA9','bmA',9,9,144,303,'bm1'),('mB','bmB',8,8,96,144,'bm1'),('bmB','bB9',8,9,96,144,'bm1'),
  ('mC8','bmC',8,8,48,96,'bm1'),('bmC','bC9',8,9,48,96,'bm1'),
@@ -1146,75 +1143,3 @@ def extensions(accepted,d):
         assert rows
         for child in rows:yield from left(child,depth)
     return left
-def residual(name,d,k,accepted,expand=False,depth=None):
-    left=extensions(accepted,d)
-    with (store/(name+'.'+str(d)+'.open')).open() as f:
-        for s in f:
-            if not s.strip() or int(s.split(' ',1)[0])!=k:continue
-            key=tuple(map(int,s.split()))
-            assert len(key)==d+1
-            if any(key[:i] in choices for i,choices in accepted.items()if i<=len(key)):continue
-            missing=left(key,depth if depth is not None else d)
-            if expand:yield from missing
-            elif next(missing,None) is not None:yield key
-def compute(extra=(),trim=True):
-    active={k:(p,d,v) for p,d,i,j in roots for k,v in counter(p,d).items() if i<=k<j}
-    summary=[];cmd=[]
-    for part,row in [(0,x)for x in a]+[(1,x)for x in b]+[(2,x)for x in c]+list(extra):
-        prev,name,d,stop,lo,hi,*more=row
-        src=more[0] if more else 'bP10'
-        same=more[1] if part and len(more)>1 else (d==stop)
-        path=Path(name+'.log')
-        if not path.exists()or not (store/f'{name}.{stop}.open').exists():continue
-        old=counter(prev,d);new=counter(name,stop)
-        use={k for k,v in old.items()if lo<=(v if part else k)<hi}
-        assert set(new)<=use
-        if name=='saAM':
-            # Other bmA heads already have their own continuation.
-            assert {191,193}.issubset(use)
-            use={191,193}
-            new=Counter({k:v for k,v in new.items()if k in use})
-        if name=='h122':
-            # 127 was already continued through f127, g127 and h127.
-            use.remove(127)
-            new=Counter({k:v for k,v in new.items()if k!=127})
-        assert use and all(active.get(k)==(prev,d,old[k])for k in use),(name,sorted(use-set(active)))
-        records=re.findall(name+r" solve depth (\d+) rows (\d+) passed (\d+) left (\d+) heads left (\d+) nodes",path.read_text())
-        assert records and int(records[-1][0])==stop
-        gross=counter(name,stop)
-        assert int(records[-1][3])==sum(gross.values())and int(records[-1][4])==len(gross)
-        for k in use:
-            if k not in new:del active[k]
-            else:active[k]=(name,stop,new[k])
-        span=f'{lo}–{hi-1}' if not part else f'[{lo}, {hi})'
-        rows=sum(int(r[1])for r in records)
-        summary.append((prev,name,span,stop,rows,sum(new.values()),len(use),len(new)))
-        if part:line=f'python sub273.py replay {prev} {name} {src} {d} {stop} {lo} {hi}'
-        else:line=f'python mixrun273.py replay {prev} {name} {src} {d} {stop} --r0 {lo} --r1 {hi}'
-        if same:line+=' --same'
-        cmd.append(line)
-    if trim:
-        for k,accepted in direct_keys().items():
-            if k not in active:continue
-            name,d,count=active[k]
-            if not accepted:continue
-            n=sum(1 for _ in residual(name,d,k,accepted))
-            assert n<=count
-            if n:active[k]=name,d,n
-            else:del active[k]
-    return active,summary,cmd
-
-def show(extra=()):
-    data,summary,cmd=compute(extra)
-    print('closed',303-len(data),'remain',len(data),'keys',sum(v for _,_,v in data.values()))
-    if '--table' in sys.argv:
-        for row in summary:print('|',' | '.join(map(str,row)),'|')
-        print('~~~');print(*cmd,sep='\n');print('~~~')
-    if '--small' in sys.argv:
-        print(sorted([(v,k,name,d)for k,(name,d,v)in data.items()])[:18])
-    if '--states'in sys.argv:
-        for p in sorted(set(x[0]for x in data.values())):
-            print(p,sorted(k for k,v in data.items() if v[0]==p))
-    if '--raw'in sys.argv:print(json.dumps(data))
-if __name__=='__main__':show()
-

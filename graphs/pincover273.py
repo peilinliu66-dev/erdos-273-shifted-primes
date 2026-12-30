@@ -64,4 +64,3 @@ def run(name,replay=True):
     return tuple(key)
 if __name__=='__main__':
     for n in sys.argv[1:]:print(n,run(n))
-

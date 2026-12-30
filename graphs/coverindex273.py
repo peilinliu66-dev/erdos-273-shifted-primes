@@ -113,4 +113,3 @@ def run():
 if __name__=='__main__':
     a=run()
     if '--complete'in sys.argv:check(not a,'unproved prefixes')
-

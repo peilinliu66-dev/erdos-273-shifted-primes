@@ -55,4 +55,3 @@ def run():
     print('batch elapsed',round(time.monotonic()-start,2),'failures',sorted(failed),flush=True)
     check(not failed,'replay failed')
 if __name__=='__main__':run()
-

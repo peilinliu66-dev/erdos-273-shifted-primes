@@ -1,0 +1,30 @@
+A    360 1009 0 1  32 4096 rows=  615746078 forecast=  67.90 +-  0.52, gain per 1e9 rows=  110.28
+B    360  701 1 2  32 4096 rows=  476677178 forecast=  33.75 +-  0.28, gain per 1e9 rows=   70.79
+C    702 1009 1 2  48 4096 rows=  127231220 forecast=  10.10 +-  0.16, gain per 1e9 rows=   79.41
+D   1010 1601 0 1  32 4096 rows=  569175529 forecast=  35.81 +-  0.51, gain per 1e9 rows=   62.92
+E   1602 5002 0 1  48 4096 rows=  121548366 forecast=   8.26 +-  0.08, gain per 1e9 rows=   68.00
+F   1010 1601 1 2  48 4096 rows=  172726245 forecast=  10.51 +-  0.14, gain per 1e9 rows=   60.83
+G   1602 5002 1 2  64 4096 rows=  114420284 forecast=   5.71 +-  0.07, gain per 1e9 rows=   49.93
+H    702 1009 1 2  32   47 rows=  432418652 forecast=  16.28 +-  0.29, gain per 1e9 rows=   37.65
+I    360 1009 2 4  64 4096 rows=  565918356 forecast=  29.39 +-  0.23, gain per 1e9 rows=   51.93
+J   1602 5002 0 1  32   47 rows= 1408293377 forecast=  40.68 +-  0.51, gain per 1e9 rows=   28.89
+K    360 1009 0 1   1   31 rows=  228462912 forecast=   7.85 +-  0.07, gain per 1e9 rows=   34.37
+L   1010 5002 0 1   1   31 rows= 8142118581 forecast=  60.20 +-  0.55, gain per 1e9 rows=    7.39
+M    360 1009 0 4   1 4096 rows= 4898794301 forecast= 210.52 +-  0.76, gain per 1e9 rows=   42.97
+N   1010 5002 0 4   1 4096 rows=66587488032 forecast= 447.35 +-  1.44, gain per 1e9 rows=    6.72
+QA   103  151 0 4  32 4096 rows=   13150987 forecast=   2.54 +-  0.03, gain per 1e9 rows=  192.91
+QB   152  241 0 4  64 4096 rows=   61776094 forecast=  10.57 +-  0.13, gain per 1e9 rows=  171.12
+QC   242  359 0 2  64 4096 rows=   53843010 forecast=  12.97 +-  0.18, gain per 1e9 rows=  240.96
+WSL commands for the pairwise disjoint choices A-L
+./classical/gpu_taufast 360 1009 10000000000000 20000000000000 1024 997 0 0 classical/gpu_outer_A.txt 1 32768 151 32 4096
+./classical/gpu_taufast 360 701 20000000000000 40000000000000 1024 997 0 0 classical/gpu_outer_B.txt 1 32768 151 32 4096
+./classical/gpu_taufast 702 1009 20000000000000 40000000000000 1024 997 0 0 classical/gpu_outer_C.txt 1 32768 151 48 4096
+./classical/gpu_taufast 1010 1601 10000000000000 20000000000000 1024 997 0 0 classical/gpu_outer_D.txt 1 32768 151 32 4096
+./classical/gpu_taufast 1602 5002 10000000000000 20000000000000 1024 997 0 0 classical/gpu_outer_E.txt 1 32768 151 48 4096
+./classical/gpu_taufast 1010 1601 20000000000000 40000000000000 1024 997 0 0 classical/gpu_outer_F.txt 1 32768 151 48 4096
+./classical/gpu_taufast 1602 5002 20000000000000 40000000000000 1024 997 0 0 classical/gpu_outer_G.txt 1 32768 151 64 4096
+./classical/gpu_taufast 702 1009 20000000000000 40000000000000 1024 997 0 0 classical/gpu_outer_H.txt 1 32768 151 32 47
+./classical/gpu_taufast 360 1009 40000000000000 100000000000000 1024 997 0 0 classical/gpu_outer_I.txt 1 32768 151 64 4096
+./classical/gpu_taufast 1602 5002 10000000000000 20000000000000 1024 997 0 0 classical/gpu_outer_J.txt 1 32768 151 32 47
+./classical/gpu_taufast 360 1009 10000000000000 20000000000000 1024 997 0 0 classical/gpu_outer_K.txt 1 32768 151 1 31
+./classical/gpu_taufast 1010 5002 10000000000000 20000000000000 1024 997 0 0 classical/gpu_outer_L.txt 1 32768 151 1 31

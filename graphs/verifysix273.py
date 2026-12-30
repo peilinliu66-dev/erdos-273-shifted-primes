@@ -1,42 +1,9 @@
-"""Rational verification of the six-address weights, S-assignments, and the late charge."""
-import sys
-from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parent))
 from verifyflex273 import *
 def dirs(c):
     a,b,h=H[c]
     return ([32] if a<5 else [])+([8] if b<3 else [])+[k for k in (1,2,4) if h&k==0]
 def base(c):return (c//32)*32+c%8
 def idx(r,c):return (r if c!=base(c) else r%2,c)
-def authority(cond,rems,lifts,moves):
-    C=defaultdict(F)
-    for r,i,w in lifts:
-        check(0<=i<160 and 0<=r<6 and idx(r,i)==(r,i) and type(w)==int and w>=0,'lift domain')
-        C[r,i]=max(w,C[r,i])
-    w=defaultdict(F)
-    for c,(a,b,h) in enumerate(H):
-        d=2**min(a,4)*3**min(b,2)
-        need=(a==5)+2*(b==3)
-        z=(h//4)*4+(h//2%2)*8+(h%2)*16
-        v=[F(0)]*d
-        for t,row in cond.items():
-            if t not in rems:continue
-            s=sum(max(0,row[z|l]) for l in range(4) if l&need==need)
-            if s:
-                v[t%d]+=s*prod(max(1,1/rems[t][k]) for k in range(5) if (z|need)>>k&1)
-        for r in range(gcd(d,6)):
-            t=max(C[r,c],max(v[r::gcd(d,6)]))
-            w[r,c]+=t
-            if a>1:w[idx(r,c-32)]-=t
-            if b>0:w[idx(r,c-8)]-=t
-            if a>1 and b>0:w[idx(r,c-40)]+=t
-    for r,c,j,k,q in moves:
-        check(0<=r<6 and 0<=c<160 and isinstance(q,int) and q>=0,'payment move')
-        check(j in dirs(c) and (k==0 or k in dirs(c) and j!=k),'direction')
-        if k:
-            w[idx(r,c)]+=q;w[idx(r,c+j)]-=q;w[idx(r,c+k)]-=q;w[idx(r,c+j+k)]+=q
-        else:w[idx(r,c)]-=q;w[idx(r,c+j)]+=q
-    return w
 def integral_authority(cond,rems,lifts,moves):
     # All t retain the original integer widths. Clear the mask masses once.
     from math import lcm
@@ -157,6 +124,3 @@ def compute(data,joint=None,scope=()):
     print('head',key[0],'fixed',len(path),'policies',len(pol),'weight',tot)
     print('main extra tail rounding late early raw',*[round(float(x/tot),14) for x in (main,extra,tail,ext,lateval,fee,low+ext+lateval+fee)],flush=True)
     return tot,low+ext+lateval+fee
-if __name__=='__main__':
-    for path in sys.argv[1:]:compute(json.loads(Path(path).read_text()))
-

@@ -1,7 +1,7 @@
 """Replay entry point for the finite exclusion, conditional on the arithmetic tables.
 Run in graphs/ with unoptimised Python assertions and the compiled integer checkers.
 --plan only lists the separate computations. --run runs them in order.
-An incomplete tree MUST fail the final command. See ../E273-复现入口.md.
+An incomplete tree MUST fail the final command. See ../REPLAY.md.
 """
 import argparse,sys,subprocess,os,shlex,json,gzip,tempfile
 from pathlib import Path
@@ -55,13 +55,13 @@ def check_moves():
     print('verified box transfers',len(sources))
 
 def origin():
-    from checkgrove273 import wsl
+    from pathlib import Path
     from coverindex273 import starts
     root=Path(__file__).resolve().parent.parent
-    prefix=['wsl.exe','-d','Ubuntu-22.04','--'] if os.name=='nt'else []
+    prefix=[]
     with tempfile.TemporaryDirectory(dir=s.store)as tmp:
-        exe=wsl(Path(tmp)/'starts')
-        subprocess.run(prefix+['g++','-O3','-std=c++17',wsl(root/'heads273.cpp'),'-o',exe],check=True)
+        exe=str(Path(tmp)/'starts')
+        subprocess.run(prefix+['g++','-O3','-std=c++17',str(root/'heads273.cpp'),'-o',exe],check=True)
         lines=subprocess.check_output(prefix+[exe]).decode('ascii').splitlines()
     check(len(lines)==len(starts())==303,'shape count')
     for k,(z,line) in enumerate(zip(starts(),lines)):
@@ -95,4 +95,3 @@ def main():
     check(done>0,'empty range')
     print('jobs',done,'executed'if args.run else 'listed only')
 if __name__=='__main__':main()
-

@@ -31,4 +31,3 @@ def run():
     check(not missing,('direct inequalities',missing))
     print('unrestricted prefix subtrees',len(names),'max',max(z for z,_,ok in results))
 if __name__=='__main__':run()
-

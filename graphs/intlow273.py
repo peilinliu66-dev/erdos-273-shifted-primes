@@ -90,20 +90,10 @@ def ints(key,P0,shifts,joint=None,allowed=None,scope=()):
     group,block,A,raw,rest=prep(names,S[len(key)-1:])
     gs,Z=basis(P0,pts)
     ages={m:[0]*row[0]for m,row in group.items()}
-    import exactlow273
     paired=any(len(o)==6 for _,_,_,o,_ in P0)
     if paired:
         from lastpair273 import common,Terminal
         Z*=common(P0,pts,gs,joint)
-    pairs=False;matching=False
-    if joint is not None and not paired and exactlow273.enable() and exactlow273.os.environ.get('L273_PAIR')=='1':
-        from jointlow273 import Joint
-        pairs=type(joint) is Joint
-        if exactlow273.os.environ.get('L273_MATCH')=='1' and type(joint).__module__=='jointmatch273':
-            from jointmatch273 import Matching
-            matching=type(joint) is Matching
-            pairs=pairs or matching
-    native=not paired and (joint is None or pairs) and exactlow273.enable()
     restrict=limitation(key,allowed)
     if scope:
         check(allowed is None and not paired,'pin proof format')
@@ -137,15 +127,6 @@ def ints(key,P0,shifts,joint=None,allowed=None,scope=()):
             duo=Terminal(o,R,N1,W,ages,A,group,t,pr)
             duo.adjust(v)
         for k,a in enumerate(v):row[k]+=a
-        if native:
-            accel.append((t,w,R,N1,o,pr))
-            v=[base]
-            for j in range(5):
-                ny=[a*N1[j]for a in v]
-                v=[a*(W[j]-N1[j])for a in v]+ny
-            check(sum(v)==w*Z,'probabilities')
-            for z,a in enumerate(v):prob[z]+=a
-            continue
         zmap={0:base};remaining=prod(W)
         for j in o[:5]:
             remaining//=W[j]
@@ -184,13 +165,7 @@ def ints(key,P0,shifts,joint=None,allowed=None,scope=()):
             check(type(w)==int and w>=0 and 0<=i<len(shape),'shape')
             for z,a in shape[i]:probs[t][z]+=a*w*Z
     cond={t:defaultdict(F,{k:F(v,Z)for k,v in enumerate(p)})for t,p in probs.items()}
-    if native:
-        main=exactlow273.total(group,block,A,Z,gs,tot,accel,restrict,ages if pairs else None)
-        if pairs:
-            if matching:from packedmatch273 import build
-            else:from fastjoint273 import build
-            build(joint,group,block,A,Z,gs,accel)
-    elif restrict is not None:main=F(restrict(group,ages),Z*prod(A))
+    if restrict is not None:main=F(restrict(group,ages),Z*prod(A))
     else:main=F(sum(max(v)for v in ages.values()),Z*prod(A))
     if joint is not None:main=joint.finish(main)
     extra=F(0)
@@ -200,18 +175,3 @@ def ints(key,P0,shifts,joint=None,allowed=None,scope=()):
         extra+=f*max(c)/Z
     tail=N*6*max(row[31] for row in lin.values())*rest/Z
     return tot,main,extra,tail,cond,{t:pts[t] for t in probs}
-if __name__=='__main__':
-    from time import perf_counter
-    for path in sys.argv[1:]:
-        key,co,p,sh,*_=json.loads(Path(path).read_text())
-        check(co==[],'free')
-        a=perf_counter()
-        b=ints(key,p,sh)
-        print('integer',key,perf_counter()-a,float(sum(b[1:4])/b[0]),flush=True)
-        if len(sys.argv)==2:
-            a=perf_counter()
-            c=verify(key,[],p,shifts=sh,budget=True,split=True,partial=True)
-            print('Fraction',perf_counter()-a,[x==y for x,y in zip(b,c)][:4])
-            assert b[:4]==c[:4] and set(b[4])==set(c[4]) and all(
-                b[4][t][i]==c[4][t][i]for t in b[4]for i in range(32))
-
