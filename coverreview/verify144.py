@@ -436,6 +436,7 @@ def verify144(stem,detailed=False,high=None):
     assert not isinstance(cut,dict)or 'highref' not in cut or high is not None
     hull=isinstance(cut,dict) and 'target' in cut
     assert hull and set(cut)=={'target','labels','cap'}
+    assert (M,cut['cap'],mode,groups)==(7500,198,1,1)
     assert not detailed and high is None and sys.argv[1:]==['--table=cur']
     class VH(Hull144,VF):pass
     a,b=build(cut)

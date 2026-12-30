@@ -18,7 +18,7 @@ At 14:00 UTC on 30 December 2026 the local [tree traversal](graphs/coverindex273
 
 ### Technical appendices
 
-- [Root enumeration and projection](E273-归约技术附录.md) and [certificate domains](graphs/E273-证书域技术附录.md)
+- [Root enumeration and projection](E273-归约技术附录.md), [initial rational duals](coverreview/E273-有理对偶技术附录.md) and [certificate domains](graphs/E273-证书域技术附录.md)
 - [Matching and overlap](lowgain/E273-低段匹配技术附录.md) and [low-prime batch estimates](graphs/E273-整组低段的证明.md)
 - [Early primes](additive/E273-早段算术技术附录.md), [first four middle-range blocks](classical/E273-中段前四段技术附录.md), [middle-range remainder](classical/E273-中段余项技术附录.md) and [late-stage deductions](highgain/E273-晚段扣减技术附录.md)
 - [Primes from 5003 onwards and the infinite tail](classical/E273-五千零三以上的证明.md)
