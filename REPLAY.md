@@ -42,7 +42,7 @@ Place the additional data in the following directories. Each path is relative to
 | `graphs/` | Direct and pinned JSON documents, plus the two `.pin` files. |
 | `store/` | Pin hints, plus the dense archive containing `front33.moves.gz` and 510 pairs of `.cert.gz` and `.open` files. The source distribution already contains `mixrt.skip` and its filtered list `mixrt.3.open`. |
 | `store/rigid/` | The six-address `.verified` indexes, the documents and joint records they use, and all referenced static anchors. |
-| `store/` | For every prime q from 13 through 101, the five `.tiny` files with prefixes `grid12`, `grid96`, `shiftS`, `shiftM`, `shiftG`, plus `extB{q}.aux`, `extQ{q}.aux`, `sizeB{q}.lin`. Each prefix is followed by q and the extension. |
+| `store/` | For every prime q from 13 through 101, the five `.tiny` files with prefixes `grid12`, `grid96`, `shiftS`, `shiftM`, `shiftG`, plus `extB{q}.aux`, `extQ{q}.aux`, `sizeB{q}.lin`. Each prefix is followed by q and the extension. The same archive `early.zip` provides `credit273.tbl`, `credit273.fee`, `slope273.tbl`, `bridge273.tbl` and `bridge273.fee` for the batch checks. |
 | `highgain/` | `tag103-251.txt`, `tag257-509.txt`, `tag509.npz`, `tag509ext.npz`, `tag509rank.npz`, `rank600_103-251.npz`, `rank420_257-701.npz`, `rankcap103_251.npz`, `rankcap257_701.npz`, `rankadd709_1201.npz`. |
 
 ### Restoring the data
@@ -93,6 +93,7 @@ The arithmetic tables are inputs. Their mathematical bounds and construction req
 
 Rebuild intermediate files in a separate work directory. The cost of an arithmetic rebuild is different from the cost of verifying an inequality given these tables.
 
+- [High-prime batch pricing](graphs/E273-整组高段的证明.md). Section H.6 contains a short integer check of the fee bounds. Run it from `store/` after extraction.
 - [Early primes and the integer pricing tables](additive/E273-Early-Rebuild.md) and [proof of the directed bounds](additive/E273-早段算术技术附录.md).
 - [The first four divisor blocks](classical/E273-中段前四段技术附录.md) and [the middle-range remainder](classical/E273-中段余项技术附录.md).
 - [Late-stage deductions, including the reconstruction commands in §9.3](highgain/E273-晚段扣减技术附录.md).
